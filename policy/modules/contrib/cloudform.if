@@ -98,6 +98,24 @@ interface(`cloudform_init_write_tmp',`
 
 ########################################
 ## <summary>
+##	Write to inherited cloud-init temporary files.
+## </summary>
+## <param name="domain">
+##	<summary>
+##	Domain allowed access.
+##	</summary>
+## </param>
+#
+interface(`cloudform_init_write_inherited_tmp_files',`
+	gen_require(`
+		type cloud_init_tmp_t;
+	')
+
+	allow $1 cloud_init_tmp_t:file write;
+')
+
+########################################
+## <summary>
 ##	Create cloud-init runtime directory
 ##	with the correct type.
 ## </summary>
